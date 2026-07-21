@@ -1,0 +1,62 @@
+[
+  {
+    "sku": "YR9U90T57MR0",
+    "name": "Whole Milk 2L",
+    "price": 2.35
+  },
+  {
+    "sku": "AB12CD34EF56",
+    "name": "Free Range Eggs",
+    "price": 4.75
+  },
+  {
+    "sku": "GH78JK90LM12",
+    "name": "Sourdough Loaf",
+    "price": 3.25
+  },
+  {
+    "sku": "UV90WX12YZ34",
+    "name": "Basmati Rice 5kg",
+    "price": 11.95
+  },
+  {
+    "sku": "M6L5K4J3H2G1",
+    "name": "Smoked Ham",
+    "price": 7.85
+  },
+  {
+    "sku": "U7I8O9P1A2S3",
+    "name": "Cherry Tomatoes",
+    "price": 3.55
+  },
+  {
+    "sku": "E7R8T9Y1U2I3",
+    "name": "Haddock Fillets",
+    "price": 14.75
+  },
+  {
+    "sku": "X7C8V9B1N2M3",
+    "name": "Apple Juice",
+    "price": 7.12
+  },
+  {
+    "sku": "K2L3M4N5O6P7",
+    "name": "Wholemeal Bread",
+    "price": 2.15
+  },
+  {
+    "sku": "R8S9T1U2V3W4",
+    "name": "Cinnamon Buns",
+    "price": 2.65
+  },
+  {
+    "sku": "H5I6J7K8L9M1",
+    "name": "Clotted Cream",
+    "price": 3.85
+  },
+  {
+    "sku": "Q1W2E3R4T5Y6",
+    "name": "Still Water 12x500ml",
+    "price": 4.95
+  }
+]

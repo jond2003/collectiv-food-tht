@@ -1,0 +1,157 @@
+
+<form [formGroup]="createOrderForm" class="max-w-2xl my-4 mx-auto space-y-6" (ngSubmit)="createOrder()">
+
+  <!-- Customer Name -->
+  <div>
+    <label for="customerName" class="block mb-1 text-sm font-medium text-gray-700">
+      Customer Name
+    </label>
+    <input
+      id="customerName"
+      type="text"
+      formControlName="customerName"
+      class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none"
+    />
+  </div>
+
+  <!-- Delivery Address -->
+  <div formGroupName="deliveryAddress" class="space-y-4">
+    <h2 class="text-lg font-semibold text-gray-800">
+      Delivery Address
+    </h2>
+
+    <div>
+      <label for="addressLine1" class="block mb-1 text-sm font-medium text-gray-700">
+        Address Line 1
+      </label>
+      <input
+        id="addressLine1"
+        type="text"
+        formControlName="addressLine1"
+        class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none"
+      />
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div>
+        <label for="postcode" class="block mb-1 text-sm font-medium text-gray-700">
+          Postcode
+        </label>
+        <input
+          id="postcode"
+          type="text"
+          formControlName="postcode"
+          class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="city" class="block mb-1 text-sm font-medium text-gray-700">
+          City
+        </label>
+        <input
+          id="city"
+          type="text"
+          formControlName="city"
+          class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Delivery Date -->
+  <div>
+    <label for="deliveryDate" class="block mb-1 text-sm font-medium text-gray-700">
+      Delivery Date
+    </label>
+    <input
+      id="deliveryDate"
+      type="date"
+      formControlName="deliveryDate"
+      class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none"
+    />
+  </div>
+  
+  <div class="max-w-2xl mx-auto rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+
+    <h2 class="mb-4 text-lg font-semibold text-gray-800">
+      Products
+    </h2>
+
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse">
+        <thead>
+          <tr class="border-b bg-gray-50 text-left text-sm font-medium text-gray-700">
+            <th class="px-4 py-3">SKU</th>
+            <th class="px-4 py-3">Product Name</th>
+            <th class="px-4 py-3 text-center">Unit Price</th>
+            <th class="px-4 py-3 text-center">Quantity</th>
+            <th class="px-4 py-3 text-center">Total Cost</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (p of products(); track $index) {
+            <tr class="border-b text-sm text-gray-700 hover:bg-gray-50">
+
+              <td class="px-4 py-3">
+                {{ p.sku }}
+              </td>
+
+              <td class="px-4 py-3">
+                {{ p.name }}
+              </td>
+
+              <td class="px-4 py-3 text-center">
+                {{ p.price | currency:'GBP' }}
+              </td>
+
+              <td class="px-4 py-3">
+                <div class="flex items-center justify-center gap-3">
+                  <button
+                    [disabled]="getItemQuantity(p.sku) == 0"
+                    type="button"
+                    class="flex h-7 w-7 items-center justify-center cursor-pointer disabled:cursor-default rounded-md border border-gray-300 text-gray-600 hover:bg-blue-50 hover:text-blue-600"
+                    (click)="addItem(p, -1)"
+                  >
+                    -
+                  </button>
+
+                  <span class="min-w-6 text-center font-medium">
+                    {{ getItemQuantity(p.sku) }}
+                  </span>
+
+                  <button
+                    type="button"
+                    class="flex h-7 w-7 items-center justify-center cursor-pointer rounded-md border border-gray-300 text-gray-600 hover:bg-blue-50 hover:text-blue-600"
+                    (click)="addItem(p, 1)"
+                  >
+                    +
+                  </button>
+                </div>
+              </td>
+
+              <td class="px-4 py-3 text-center font-medium">
+                {{ getItemTotal(p.sku) | currency:'GBP' }}
+              </td>
+
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- Submit -->
+  <button
+    type="submit"
+    [disabled]="createOrderForm.invalid || orderItems().length == 0"
+    class="rounded-lg bg-blue-600 px-6 py-2 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-300"
+  >
+    Create Order
+  </button>
+
+  <p>{{ submitResponse() }}</p>
+
+</form>
