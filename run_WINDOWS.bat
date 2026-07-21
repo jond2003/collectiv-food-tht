@@ -11,7 +11,7 @@ if errorlevel 1 (
   exit /b
 )
 echo Node.js is installed.
-start /min cmd /c "cd %scriptpath%frontend && npm install -g @angular/cli && ng serve --port 4200 --open"
-start /min cmd /c "cd %scriptpath%backend && npm install && npm run build && npm start"
+start /min cmd /c "cd %scriptpath%frontend && npm install && npm install -g @angular/cli && ng serve --port 4200 --open"
+start /min cmd /c "cd %scriptpath%backend && npm install && npm run build && npm run start"
 
 endLocal

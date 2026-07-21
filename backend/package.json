@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "tsc",
-    "start": "node dist/src/server.js",
+    "build": "tsc && copyfiles -u 1 src/**/*.json dist/",
+    "start": "node dist/server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -23,6 +23,7 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "copyfiles": "^2.4.1",
     "cors": "^2.8.6"
   }
 }
